@@ -1,0 +1,66 @@
+{
+  "bounds": {
+    "c_cap": [
+      0.005,
+      0.25
+    ],
+    "c_chaos": [
+      0.0,
+      2.0
+    ],
+    "c_eddy": [
+      0.0,
+      0.35
+    ],
+    "c_mem": [
+      0.0,
+      0.005
+    ],
+    "c_spin": [
+      0.05,
+      10.0
+    ],
+    "max_atten": [
+      0.0,
+      0.4
+    ],
+    "rd_0": [
+      0.1,
+      50.0
+    ],
+    "theta_0": [
+      0.0,
+      0.5
+    ]
+  },
+  "metrics": {
+    "baseline_cbc_t171": 0.263155,
+    "baseline_tgv_ek_l2": 0.25372,
+    "calibrated_cbc_t171": 0.095269,
+    "calibrated_tgv_ek_l2": 0.374398,
+    "canary_degraded": true,
+    "cbc_blind_gain": true,
+    "no_gain": true,
+    "tgv_blind_gain": false,
+    "train_loss_t98": 0.045826
+  },
+  "params": {
+    "c_cap": 0.02,
+    "c_chaos": 0.5,
+    "c_eddy": 0.28,
+    "c_mem": 0.00035000000000000005,
+    "c_spin": 1.0,
+    "max_atten": 0.15,
+    "rd_0": 0.1,
+    "theta_0": 0.16
+  },
+  "protocol": {
+    "evals": 35,
+    "n_eval": 16,
+    "n_train": 16,
+    "name": "zero_leakage_cbc_t42_to_t98_only",
+    "zero_posthoc_offset": true
+  },
+  "schema": "rt-turb-ns.closure.v1",
+  "sha256": "5905fb5f050de8af548ab455aa48c1b594c329095b54b6bf8c5026b58d893e09"
+}

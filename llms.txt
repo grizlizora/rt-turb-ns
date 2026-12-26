@@ -1,0 +1,39 @@
+# RT-TURB-NS
+
+> Real-time structure-preserving 3D incompressible Navier-Stokes turbulence solver built in Rust, Python, Triton/PyTorch, and C++20. Enforces machine-precision discrete incompressibility (`div_inf ~ 1e-16` to `1e-19`) via Discrete Exterior Calculus (DEC), skew-symmetric Lamb-form advection, Cayley-ASPC implicit-explicit time stepping, and algebraic multigrid (AMG) pressure projection. MIT licensed.
+
+## Core Documentation
+
+- [README.md](README.md): Overview, verified CPU/GPU headline metrics, 30-second quickstart, architecture, and honest scope boundaries.
+- [VERIFY.md](VERIFY.md): Zero-hype reproducible verification protocol (local CPU, external published benchmarks, zero-leakage calibration, Colab L4 GPU).
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Full Apple M3 Pro CPU and NVIDIA L4 GPU benchmark tables, 1:1 Fourier `cuFFT` RK4 comparisons, external NASA HiOCFD TGV and Comte-Bellot-Corrsin (1971) results, and calibration audit.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): CLI, Python API, C-ABI (`rt_turb.h`), preCICE FSI adapter, ParaView Catalyst2 adapter, OpenFOAM/VTK/CGNS/STL I/O, and gRPC/ZeroMQ streaming.
+- [docs/FAQ.md](docs/FAQ.md): Technical FAQ covering DEC vs pseudo-spectral FFT, precision modes (`fp64`/`mixed`/`fp32`), external benchmarks, calibration `no_gain = True` honesty, and scope limits.
+
+## Verified Provenance & Metadata
+
+- [benchmarks/results/cpu_m3_pro_full_bench.json](benchmarks/results/cpu_m3_pro_full_bench.json): Raw Apple M3 Pro (`Darwin / arm64`) full benchmark JSON.
+- [benchmarks/results/gpu_l4_verified_summary.json](benchmarks/results/gpu_l4_verified_summary.json): Verified NVIDIA L4 (`Linux / x86_64`, `triton-cuda`) GPU benchmark summary including same-GPU `cuFFT` RK4 1:1 baseline.
+- [configs/calibrated_closure.json](configs/calibrated_closure.json): SHA-256 verified zero-leakage 8-parameter physical closure calibration artifact (`no_gain = True` on cross-flow `16^3` holdout).
+- [notebooks/colab_l4_bench.ipynb](notebooks/colab_l4_bench.ipynb): One-click Google Colab NVIDIA L4 GPU reproduction notebook.
+- [CITATION.cff](CITATION.cff): Citation File Format metadata.
+- [LICENSE](LICENSE): Pure MIT License.
+
+## Key Verified Metrics
+
+- **CPU (`Apple M3 Pro`, `Darwin / arm64`, Rust FP64):** `32^3` periodic TGV at `129.0 FPS` (`7.754 ms/step`, `div = 6.98e-17`); `32^3` STL obstacle wake at `124.5 FPS` using `105.53 B/DOF` (`2.10x` less RAM than FFT baseline `221.54 B/DOF`); `16^3` anisotropic wall AMG (`A=100`) solves in `0.558 ms` (`5 it`) vs CG `10.913 ms` (`399 it`).
+- **GPU (`NVIDIA L4 22 GB`, `triton-cuda` vs same-GPU Fourier `cuFFT` RK4):**
+  - `64^3 fp32`: `1,440.8 FPS` (`0.69 ms/step`, `47.4 MB`) vs `cuFFT` `283.5 FPS` (`5.08x` faster).
+  - `64^3 mixed`: `942.9 FPS` (`1.06 ms/step`, `div = 1.55e-18`) vs `cuFFT fp64` `264.6 FPS` (`3.56x` faster).
+  - `128^3 mixed`: `76.5 FPS` (`13.08 ms/step`, `div = 4.30e-19`) vs `cuFFT fp64` `15.6 FPS` (`4.90x` faster) and `cuFFT fp32` `64.4 FPS` (`1.19x` faster).
+  - `128^3 fp32`: `103.2 FPS` (`9.69 ms/step`) vs `cuFFT fp32` `64.4 FPS` (`1.60x` faster).
+- **External Published Benchmarks (`32^3`, `zero_posthoc_offset=True`, uncalibrated default):**
+  - Comte-Bellot & Corrsin (1971) blind `t*=171` log10 spectrum error: `0.1543` vs static Smagorinsky `Cs=0.16` (`0.1896`).
+  - NASA HiOCFD Taylor-Green Vortex (`Re=1600`) kinetic energy L2 error: `0.1673` (converging from `0.2537` at `16^3`).
+
+## Honest Scope Boundaries
+
+- Not a replacement for `512^3+` DNS supercomputers; intended for real-time coarse/medium-grid (`8^3` to `128^3`) structure-preserving LES and interactive CFD.
+- Complex STL obstacles use Brinkman volume penalization (immersed boundary) rather than body-fitted unstructured boundary-layer meshes.
+- Cross-flow `16^3` closure calibration (`CBC-1971 -> NASA TGV`) over-damped coarse TGV (`0.2537 -> 0.3744`), honestly recording `no_gain = True` and keeping uncalibrated defaults active.
+- Repository: https://github.com/grizlizora/rt-turb-ns

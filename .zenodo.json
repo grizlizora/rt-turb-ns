@@ -1,0 +1,31 @@
+{
+  "title": "RT-TURB-NS: Real-Time Structure-Preserving 3D Incompressible Navier-Stokes Turbulence Solver",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Vaida, Roman"
+    }
+  ],
+  "description": "RT-TURB-NS is an open-source, structure-preserving 3D incompressible Navier-Stokes turbulence solver built in Rust, Python, Triton/PyTorch, and C++20. It enforces machine-precision discrete incompressibility via Discrete Exterior Calculus (DEC), skew-symmetric Lamb-form advection, Cayley-ASPC time integration, and algebraic multigrid (AMG) pressure projection, with reproducible benchmarks against Fourier cuFFT RK4, NASA HiOCFD Taylor-Green Vortex (Re=1600), and Comte-Bellot & Corrsin (1971) grid turbulence.",
+  "keywords": [
+    "computational fluid dynamics",
+    "Navier-Stokes",
+    "turbulence",
+    "discrete exterior calculus",
+    "large eddy simulation",
+    "algebraic multigrid",
+    "Triton GPU",
+    "Rust",
+    "Python",
+    "scientific computing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/grizlizora/rt-turb-ns",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

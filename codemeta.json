@@ -1,0 +1,47 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "RT-TURB-NS",
+  "description": "Real-time structure-preserving 3D incompressible Navier-Stokes turbulence solver using Discrete Exterior Calculus (DEC), Lamb-form advection, Cayley-ASPC time integration, AMG pressure projection, and fused Triton/CUDA kernels.",
+  "version": "0.1.0",
+  "dateCreated": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "datePublished": "2026-12-26",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/grizlizora/rt-turb-ns",
+  "issueTracker": "https://github.com/grizlizora/rt-turb-ns/issues",
+  "programmingLanguage": [
+    "Rust",
+    "Python",
+    "C++"
+  ],
+  "operatingSystem": [
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "runtimePlatform": [
+    "Python >= 3.11",
+    "Rust 1.75+",
+    "CUDA / Triton (optional GPU acceleration)"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Roman",
+      "familyName": "Vaida"
+    }
+  ],
+  "keywords": [
+    "navier-stokes",
+    "computational-fluid-dynamics",
+    "turbulence",
+    "discrete-exterior-calculus",
+    "large-eddy-simulation",
+    "algebraic-multigrid",
+    "triton",
+    "rust",
+    "python",
+    "scientific-computing"
+  ]
+}

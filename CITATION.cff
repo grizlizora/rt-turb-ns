@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "RT-TURB-NS: Real-Time Structure-Preserving 3D Incompressible Navier-Stokes Turbulence Solver"
+message: "If you use this software in research or engineering, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Vaida
+    given-names: Roman
+repository-code: "https://github.com/grizlizora/rt-turb-ns"
+url: "https://github.com/grizlizora/rt-turb-ns"
+abstract: >-
+  RT-TURB-NS is an open-source, structure-preserving 3D incompressible
+  Navier-Stokes turbulence solver combining Discrete Exterior Calculus (DEC),
+  skew-symmetric Lamb-form advection, Cayley-ASPC implicit-explicit time
+  integration, algebraic multigrid (AMG) pressure projection, and fused
+  Triton/CUDA GPU kernels with a Rust core, Python bindings, and C-ABI/C++20
+  co-simulation adapters.
+keywords:
+  - computational-fluid-dynamics
+  - navier-stokes
+  - turbulence
+  - discrete-exterior-calculus
+  - large-eddy-simulation
+  - algebraic-multigrid
+  - triton
+  - rust
+  - python
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-26"

@@ -1,0 +1,407 @@
+{
+  "external": {
+    "cbc_1971": {
+      "benchmark": "ext_cbc_1971_wind_tunnel",
+      "citation": "Comte-Bellot, G., & Corrsin, S. (1971). Simple Eulerian time correlation of full- and narrow-band velocity signals in grid-generated, 'isotropic' turbulence. J. Fluid Mech., 48(2), 273-337 (Table 3).",
+      "k_band": [
+        2,
+        5
+      ],
+      "n": 16,
+      "re_sim": 1316.2496,
+      "rt_turb_ns": {
+        "resolved_ek_rel_err_t171": 0.644202,
+        "resolved_ek_rel_err_t98": 0.563521,
+        "spec_log10_rmse_t171": 0.263155,
+        "spec_log10_rmse_t98": 0.210366,
+        "wall_clock_s": 0.2711,
+        "zero_posthoc_offset": true
+      },
+      "seed": 42,
+      "smagorinsky_les_cs016": {
+        "resolved_ek_rel_err_t171": 0.517683,
+        "resolved_ek_rel_err_t98": 0.367164,
+        "spec_log10_rmse_t171": 0.220655,
+        "spec_log10_rmse_t98": 0.153886,
+        "wall_clock_s": 0.3001,
+        "zero_posthoc_offset": true
+      },
+      "solver_engine": "rust-cpu-fp64",
+      "underresolved_dns_cs0": {
+        "resolved_ek_rel_err_t171": 1.45921,
+        "resolved_ek_rel_err_t98": 0.739455,
+        "spec_log10_rmse_t171": 0.431031,
+        "spec_log10_rmse_t98": 0.258513,
+        "wall_clock_s": 0.3036,
+        "zero_posthoc_offset": true
+      },
+      "zero_posthoc_offset": true
+    },
+    "closure_source": "default(calib_no_gain)",
+    "n": 16,
+    "tgv_re1600": {
+      "benchmark": "ext_tgv_re1600_nasa_hiocfd_512dns",
+      "citation": "Van Rees, W. M., Leonard, A., Pullin, D. I., & Koumoutsakos, P. (2011). A comparison of vortex and pseudo-spectral methods for the simulation of periodic vortical flows at high Reynolds numbers. J. Comput. Phys., 230(8), 2794-2805; NASA HiOCFD Workshop Case C3.3.",
+      "dt": 0.05,
+      "n": 16,
+      "ref_peak": {
+        "ek": 0.0867895647,
+        "eps": 0.0128575282,
+        "t": 8.97
+      },
+      "rt_turb_ns": {
+        "ek_final": 0.006309,
+        "ek_rel_l2": 0.25372,
+        "eps_peak": 0.013374,
+        "eps_peak_rel_err": 0.040156,
+        "eps_rel_l2": 0.552352,
+        "t_peak": 6.5,
+        "t_peak_abs_err": 2.47,
+        "wall_clock_s": 0.6364,
+        "zero_posthoc_offset": true
+      },
+      "smagorinsky_les_cs016": {
+        "ek_final": 0.026157,
+        "ek_rel_l2": 0.241706,
+        "eps_peak": 0.01269,
+        "eps_peak_rel_err": 0.013064,
+        "eps_rel_l2": 0.766071,
+        "t_peak": 6.0,
+        "t_peak_abs_err": 2.97,
+        "wall_clock_s": 0.7336,
+        "zero_posthoc_offset": true
+      },
+      "solver_engine": "rust-cpu-fp64",
+      "steps": 400,
+      "t_end": 20.0,
+      "underresolved_dns_cs0": {
+        "ek_final": 0.079241,
+        "ek_rel_l2": 0.453241,
+        "eps_peak": 0.003062,
+        "eps_peak_rel_err": 0.761826,
+        "eps_rel_l2": 0.688731,
+        "t_peak": 15.5,
+        "t_peak_abs_err": 6.53,
+        "wall_clock_s": 0.7176,
+        "zero_posthoc_offset": true
+      },
+      "zero_posthoc_offset": true
+    }
+  },
+  "hardware": {
+    "arch": "arm64",
+    "cpus": 11,
+    "device": "cpu",
+    "device_name": "CPU",
+    "force_fp32": false,
+    "has_gpu": false,
+    "kernel_engine": "numpy-cpu",
+    "os": "Darwin",
+    "precision": "auto"
+  },
+  "quick": false,
+  "saved_json": "logs/last_full_bench.json",
+  "suite": "full_bench",
+  "tier1": {
+    "abc_beltrami": {
+      "de_rel": 7.009628602638737e-15,
+      "dh_rel": 1.5298519090831625e-14,
+      "div_inf": 4.40619762898109e-15
+    },
+    "backend": {
+      "device": "cpu",
+      "has_jax": false,
+      "has_torch": false,
+      "has_triton": false,
+      "kernel_engine": "numpy-cpu"
+    },
+    "kolmogorov_2d": {
+      "les_spec_err": 0.085361,
+      "ref_div_inf": 1.4660882240942284e-15,
+      "ref_step_ms": 0.2793
+    },
+    "stokes_rayleigh": {
+      "phase_friction_err": 0.0022428323341807284,
+      "u_star_sep": 0.13618267743556461
+    },
+    "suite": "tier1_analytical",
+    "tgv_3d_re1600_8cubed": {
+      "div_inf": 1.4725252741871857e-15,
+      "dt": 0.02,
+      "fps": 4369.07,
+      "high_k_alias_energy_ratio": 0.000669,
+      "l2_error_vs_3d_ref": 0.00428,
+      "les_3d_step_ms": 0.5584,
+      "ref_3d_step_ms": 0.5599,
+      "spectrum_e": [
+        3.257294885031889e-15,
+        0.12467175778680586,
+        8.341329381995248e-05,
+        6.664225892943429e-09
+      ],
+      "spectrum_k": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "spectrum_log_err_vs_3d_ref": 0.074655,
+      "steps": 6,
+      "wall_clock_s": 0.0014
+    },
+    "total_wall_clock_s": 0.0558
+  },
+  "tier2": {
+    "dataset_mode": "synthetic_offline_control",
+    "div_inf": 6.106226635438361e-16,
+    "grid": [
+      8,
+      8,
+      8
+    ],
+    "high_k_alias_energy_ratio": 0.129675,
+    "l2_error_vs_3d_ref": 0.007811,
+    "peak_mem_mb": 0.1235,
+    "reynolds": 4330.0,
+    "source": "synthetic_k41_hit_control",
+    "spectrum_k": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "spectrum_log_err_vs_3d_ref": 0.00066,
+    "suite": "tier2_jhtdb",
+    "wall_clock_s": 0.0019
+  },
+  "tier3": {
+    "cases": {
+      "cylinder_wake_re3900": {
+        "alpha": 0.49274310044491726,
+        "div_inf": 1.5265566588595902e-16,
+        "fps": 3832.23,
+        "l2_error_vs_3d_ref": 0.024366,
+        "obstacle_edges": 168,
+        "obstacle_force": [
+          -0.0,
+          -3e-06,
+          0.0
+        ],
+        "peak_mem_mb": 0.008,
+        "reynolds": 3900.0,
+        "spectrum_log_err": 0.052047,
+        "wall_clock_s": 0.0008,
+        "wall_tau": 0.04005829171880751
+      },
+      "nasa_periodic_hill_re10595": {
+        "alpha": 0.40831295844662663,
+        "div_inf": 1.2836953722228372e-16,
+        "fps": 3642.99,
+        "l2_error_vs_3d_ref": 0.012501,
+        "obstacle_edges": 152,
+        "obstacle_force": [
+          -0.865522,
+          1.339462,
+          -0.0
+        ],
+        "peak_mem_mb": 0.0078,
+        "reynolds": 10595.0,
+        "spectrum_log_err": 0.006384,
+        "wall_clock_s": 0.0008,
+        "wall_tau": 0.02709645385768384
+      },
+      "nasa_periodic_hill_re37000": {
+        "alpha": 0.3788739518678571,
+        "div_inf": 1.1796119636642288e-16,
+        "fps": 3687.2,
+        "l2_error_vs_3d_ref": 0.012505,
+        "obstacle_edges": 152,
+        "obstacle_force": [
+          -0.865475,
+          1.339493,
+          -0.0
+        ],
+        "peak_mem_mb": 0.0084,
+        "reynolds": 37000.0,
+        "spectrum_log_err": 0.006409,
+        "wall_clock_s": 0.0008,
+        "wall_tau": 0.014500625296333433
+      },
+      "nasa_wall_hump_re936000": {
+        "alpha": 0.331800460919258,
+        "div_inf": 1.2663481374630692e-16,
+        "fps": 3817.81,
+        "l2_error_vs_3d_ref": 0.03348,
+        "obstacle_edges": 16,
+        "obstacle_force": [
+          0.0,
+          1e-06,
+          0.0
+        ],
+        "peak_mem_mb": 0.008,
+        "reynolds": 936000.0,
+        "spectrum_log_err": 0.049548,
+        "wall_clock_s": 0.0008,
+        "wall_tau": 0.002616545621210779
+      }
+    },
+    "dataset_mode": "synthetic_offline_control",
+    "drivaer_ahmed_stl": {
+      "bmax": [
+        1.044,
+        0.389,
+        0.288
+      ],
+      "bmin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 12
+    },
+    "suite": "tier3_aero"
+  },
+  "tier4": {
+    "a100_45deg_kappa_star1": 8.999999999999998,
+    "a100_45deg_kappa_star2": 3.0000000000000013,
+    "antispwamping_kbn_err": 7.54341980784622e-11,
+    "bf16_freeze_err": 1.718281828459045,
+    "bumpless_100_switches_de_rel": 0.0,
+    "grid": [
+      8,
+      8,
+      8
+    ],
+    "lbm_3d_pi_neq_echo_reduction_x": 39.86709632061623,
+    "peak_mem_mb": 0.1679,
+    "suite": "tier4_adversarial",
+    "wall_clock_s": 0.0017,
+    "zero_shot_re_1e3": {
+      "div_inf": 1.3765030781875964e-15,
+      "energy": 30.947208314466863
+    },
+    "zero_shot_re_1e6": {
+      "div_inf": 9.383058295186347e-16,
+      "energy": 31.00621162747289,
+      "l2_vs_ref": 0.002756,
+      "spec_err": 0.073732
+    }
+  },
+  "tier5": {
+    "backend": {
+      "device": "cpu",
+      "has_jax": false,
+      "has_torch": false,
+      "has_triton": false,
+      "kernel_engine": "numpy-cpu"
+    },
+    "crossovers": {
+      "N_star_accuracy_5c": 8.0,
+      "N_star_mem_5c": 8.0,
+      "N_star_time_5a": 8.0,
+      "N_star_time_5c": 8.0,
+      "scaling_exponent_5a": 0.857,
+      "scaling_exponent_5c": 0.8393,
+      "tau_separable_5a": 0.296836,
+      "tau_separable_5c": 0.291451
+    },
+    "full_mode": false,
+    "regime_5a_periodic_tgv": [
+      {
+        "div_inf": 1.015955033859331e-15,
+        "dofs": 1536,
+        "fft_step_ms": 0.508,
+        "l2_err": 0.002811,
+        "n": 8,
+        "rt_fps": 4554.08,
+        "rt_step_ms": 0.22,
+        "solver_engine": "rust-cpu-fp64"
+      },
+      {
+        "div_inf": 3.889914106970649e-16,
+        "dofs": 12288,
+        "fft_step_ms": 0.973,
+        "l2_err": 0.000236,
+        "n": 16,
+        "rt_fps": 589.11,
+        "rt_step_ms": 1.697,
+        "solver_engine": "rust-cpu-fp64"
+      },
+      {
+        "div_inf": 6.984125463290608e-17,
+        "dofs": 98304,
+        "fft_step_ms": 4.159,
+        "l2_err": 0.000157,
+        "n": 32,
+        "rt_fps": 128.96,
+        "rt_step_ms": 7.754,
+        "solver_engine": "rust-cpu-fp64"
+      }
+    ],
+    "regime_5b_aniso_wall_a100": [
+      {
+        "amg_iters": 5,
+        "amg_ms": 0.081375,
+        "amg_rel": 2.5164011769698124e-09,
+        "amg_setup_ms": 0.017792,
+        "amg_solve_ms": 0.081375,
+        "cg_iters": 116,
+        "cg_ms": 0.381416,
+        "cg_rel": 7.316164314206451e-09,
+        "n": 8
+      },
+      {
+        "amg_iters": 5,
+        "amg_ms": 0.55775,
+        "amg_rel": 7.51962075304988e-09,
+        "amg_setup_ms": 0.020125,
+        "amg_solve_ms": 0.55775,
+        "cg_iters": 399,
+        "cg_ms": 10.913459,
+        "cg_rel": 0.000427845276809978,
+        "n": 16
+      }
+    ],
+    "regime_5c_stl_obstacle_wake": [
+      {
+        "bytes_per_active_dof_rt": 116.45,
+        "bytes_per_dof_fft": 234.57,
+        "fft_step_ms": 1.488,
+        "l2_err": 0.999555,
+        "n": 8,
+        "obstacle_edges": 16,
+        "rt_fps": 4082.33,
+        "rt_step_ms": 0.245,
+        "solid_gibbs_rms_fft": 0.05265,
+        "solid_gibbs_rms_rt": 0.00056
+      },
+      {
+        "bytes_per_active_dof_rt": 108.26,
+        "bytes_per_dof_fft": 222.95,
+        "fft_step_ms": 2.953,
+        "l2_err": 0.014362,
+        "n": 16,
+        "obstacle_edges": 74,
+        "rt_fps": 543.24,
+        "rt_step_ms": 1.841,
+        "solid_gibbs_rms_fft": 0.12821,
+        "solid_gibbs_rms_rt": 0.12731
+      },
+      {
+        "bytes_per_active_dof_rt": 105.53,
+        "bytes_per_dof_fft": 221.54,
+        "fft_step_ms": 14.475,
+        "l2_err": 0.00541,
+        "n": 32,
+        "obstacle_edges": 56,
+        "rt_fps": 124.46,
+        "rt_step_ms": 8.035,
+        "solid_gibbs_rms_fft": 0.09401,
+        "solid_gibbs_rms_rt": 0.09187
+      }
+    ],
+    "suite": "tier5_scaling_crossover",
+    "total_wall_clock_s": 0.2965
+  },
+  "total_wall_clock_s": 3.368
+}

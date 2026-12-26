@@ -1,0 +1,9 @@
+[package]
+name = "rt-turb-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native CPU core for RT-TURB-NS: structure-preserving DEC-Lamb-Cayley 3D Navier-Stokes solver"
+
+[dependencies]
+rayon = "1.10"

@@ -1,0 +1,44 @@
+{
+  "provenance": "Live Google Colab NVIDIA L4 run (Linux x86_64, NVIDIA L4 22.0 GB, triton-cuda) on verified release build",
+  "hardware": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "device": "cuda",
+    "device_name": "NVIDIA L4 (22.0 GB)",
+    "kernel_engine": "triton-cuda"
+  },
+  "gpu_parity_vs_rust_cpu_fp64": [
+    {"n": 16, "engine": "gpu-triton-fp64", "l2_step1": 1.90e-12, "l2_3step": 1.01e-05, "div_inf": 2.49e-16, "de_rel": 2.01e-05},
+    {"n": 32, "engine": "gpu-triton-fp64", "l2_step1": 6.20e-12, "l2_3step": 4.95e-08, "div_inf": 9.86e-17, "de_rel": 9.77e-08},
+    {"n": 32, "engine": "gpu-triton-mixed", "l2_step1": 8.29e-07, "l2_3step": 2.03e-06, "div_inf": 5.78e-18, "de_rel": 3.80e-06},
+    {"n": 32, "engine": "gpu-triton-fp32", "l2_step1": 8.17e-07, "l2_3step": 2.02e-06, "div_inf": 7.97e-08, "de_rel": 3.58e-06}
+  ],
+  "gpu_roofline_throughput": [
+    {"n": 64, "engine": "gpu-triton-fp64", "fps": 177.1, "ms_step": 5.65, "peak_vram_mb": 73.5, "div_inf": 7.83e-17},
+    {"n": 64, "engine": "gpu-triton-mixed", "fps": 942.9, "ms_step": 1.06, "peak_vram_mb": 55.5, "div_inf": 1.55e-18},
+    {"n": 64, "engine": "gpu-triton-fp32", "fps": 1440.8, "ms_step": 0.69, "peak_vram_mb": 47.4, "div_inf": 4.54e-08},
+    {"n": 128, "engine": "gpu-triton-fp64", "fps": 16.4, "ms_step": 60.83, "peak_vram_mb": 634.3, "div_inf": 1.65e-17},
+    {"n": 128, "engine": "gpu-triton-mixed", "fps": 76.5, "ms_step": 13.08, "peak_vram_mb": 467.1, "div_inf": 4.30e-19},
+    {"n": 128, "engine": "gpu-triton-fp32", "fps": 103.2, "ms_step": 9.69, "peak_vram_mb": 402.1, "div_inf": 1.16e-08}
+  ],
+  "gpu_cufft_rk4_1to1_baseline": [
+    {"n": 64, "engine": "cufft-rk4-fp64", "fps": 264.6, "ms_step": 3.78, "peak_vram_mb": 77.9, "div_inf": 1.98e-14},
+    {"n": 64, "engine": "cufft-rk4-fp32", "fps": 283.5, "ms_step": 3.53, "peak_vram_mb": 40.1, "div_inf": 8.74e-06},
+    {"n": 128, "engine": "cufft-rk4-fp64", "fps": 15.6, "ms_step": 64.06, "peak_vram_mb": 616.5, "div_inf": 2.92e-14},
+    {"n": 128, "engine": "cufft-rk4-fp32", "fps": 64.4, "ms_step": 15.54, "peak_vram_mb": 309.2, "div_inf": 1.88e-05}
+  ],
+  "external_published_benchmarks_32cubed": {
+    "zero_posthoc_offset": true,
+    "closure": "default(calib_no_gain)",
+    "nasa_tgv_re1600": {"rt_ek_l2": 0.1673, "rt_eps_l2": 0.5756, "smag016_ek_l2": 0.1483, "cs0_ek_l2": 0.1279},
+    "cbc_1971_wind_tunnel": {"rt_log10_t98": 0.1627, "rt_log10_t171_blind": 0.1543, "smag016_log10_t98": 0.1606, "smag016_log10_t171_blind": 0.1896}
+  },
+  "tier5c_stl_obstacle_wake_64cubed": {
+    "rt_fps": 143.5,
+    "rt_step_ms": 6.970,
+    "fft_cpu_step_ms": 379.851,
+    "bytes_per_active_dof_rt": 115.25,
+    "bytes_per_dof_fft": 221.36
+  },
+  "total_wall_clock_s": 67.92
+}

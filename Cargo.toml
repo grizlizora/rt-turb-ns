@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rt-turb-core",
+    "crates/rt-turb-py",
+    "crates/rt-turb-cabi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/grizlizora/rt-turb-ns"
+homepage = "https://github.com/grizlizora/rt-turb-ns"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

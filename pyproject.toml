@@ -1,0 +1,53 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "rt-turb-ns"
+version = "0.1.0"
+description = "Real-Time 3D Navier-Stokes Turbulence (Structure-Preserving DEC-Lamb-Cayley Hybrid Solver)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Roman Vaida" }]
+dependencies = [
+    "numpy>=1.26",
+    "sympy>=1.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/grizlizora/rt-turb-ns"
+Repository = "https://github.com/grizlizora/rt-turb-ns"
+Issues = "https://github.com/grizlizora/rt-turb-ns/issues"
+Documentation = "https://github.com/grizlizora/rt-turb-ns/blob/main/VERIFY.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "mypy>=1.10", "ruff>=0.6", "maturin>=1.7", "z3-solver>=4.12"]
+gpu = ["torch>=2.3", "jax>=0.4.30"]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "mypy>=1.10", "ruff>=0.6", "maturin>=1.7", "z3-solver>=4.12"]
+
+[project.scripts]
+rt-turb-ns = "rt_turb_ns.cli:main"
+
+[tool.maturin]
+manifest-path = "crates/rt-turb-py/Cargo.toml"
+python-source = "python"
+module-name = "rt_turb_ns._core"
+profile = "release"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-include = ["*.ipynb"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
